@@ -25,13 +25,13 @@ for submission_id in submission_ids[:30]:
     print(f"id: {submission_id}\tstatus: {r.status_code}")
     response_dict = r.json()
 
-    # Build a dictionary for each article.
+        # Build a dictionary for each article.
     submission_dict = {
-    'title': response_dict.get('title', 'No title'),
-    'hn_link': f"https://news.ycombinator.com/item?id={submission_id}",
-    # Safely handle missing 'descendants' key
-    'comments': response_dict.get('descendants', 0),
-}
+        'title': response_dict.get('title', 'No title'),
+        'hn_link': f"https://news.ycombinator.com/item?id={submission_id}",
+        # Safely handle missing 'descendants' key
+        'comments': response_dict.get('descendants', 0),
+    }
 
     submission_dicts.append(submission_dict)
 
