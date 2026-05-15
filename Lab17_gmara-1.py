@@ -27,10 +27,12 @@ for submission_id in submission_ids[:30]:
 
     # Build a dictionary for each article.
     submission_dict = {
-        'title': response_dict['title'],
-        'hn_link': f"https://news.ycombinator.com/item?id={submission_id}",
-        'comments': response_dict['descendants'],  # <-- This is the line that crashes
-    }
+    'title': response_dict.get('title', 'No title'),
+    'hn_link': f"https://news.ycombinator.com/item?id={submission_id}",
+    # Safely handle missing 'descendants' key
+    'comments': response_dict.get('descendants', 0),
+}
+
     submission_dicts.append(submission_dict)
 
 submission_dicts = sorted(
